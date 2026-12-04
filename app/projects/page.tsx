@@ -27,7 +27,7 @@ export default function Projects() {
     filter === 'all' ? projects : projects.filter((p) => p.category === filter);
 
   return (
-    <div className="relative min-h-screen px-4 sm:px-6 lg:px-8 py-8 lg:py-12 space-y-8 overflow-hidden max-w-7xl mx-auto">
+    <div className="relative max-w-[1800px] mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 lg:py-8 space-y-8 overflow-hidden">
       {/* Background Dot Matrix Pattern (32px, tactical radar screen feel) */}
       <div
         aria-hidden="true"
@@ -158,18 +158,10 @@ function ProjectCard({
 
         {/* Foreground Content Container (relative z-10) */}
         <div className="relative z-10 flex flex-col h-full">
-          {/* Top row: Year + Micro-bar-chart + Status dot + Status text + GitHub Link */}
+          {/* Top row: Year + Status dot + Status text + GitHub Link */}
           <div className="flex items-center justify-between text-[10px] uppercase tracking-widest font-mono">
             <div className="flex items-center gap-2">
               <span className="text-amethyst/60">{p.year}</span>
-
-              {/* Micro-bar-chart (HUD Texture) */}
-              <div className="flex items-end gap-[2px] h-3 ml-2 opacity-70">
-                <div className="w-1 bg-amethyst h-1 rounded-sm"></div>
-                <div className="w-1 bg-amethyst h-3 rounded-sm"></div>
-                <div className="w-1 bg-amethyst h-2 rounded-sm"></div>
-              </div>
-
               <span className="text-ash/40">·</span>
               <div className="flex items-center gap-1.5">
                 <span

@@ -5,6 +5,52 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.11.5] — 2026-12-03
+### Changed
+- Updated Services grid (`app/services/page.tsx`) from `grid-cols-1 md:grid-cols-2` to `grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6` for a balanced 3x2 layout on large screens.
+- Increased service card description typography from `text-xs` to `text-sm sm:text-base text-ash font-mono leading-relaxed` for improved readability.
+- Enforced equal card heights (`h-full flex flex-col`) with footer pinned via `mt-auto`.
+**Full task:** [task-11.5-services-grid-typography.md](./tasks/task-11.5-services-grid-typography.md)
+
+## [0.11.0] — 2026-12-03
+### Changed
+- Redesigned Case Study page (`app/projects/[slug]/case-study.tsx`) into a "Terminal System Manual" layout:
+  - Updated Panel 001 header to a terminal file path (`C:\PROJECTS\[SLUG]>` on the left, `// SYS_FILE: DOSSIER` on the right) with strict monospace typography.
+  - Replaced the 2-column LaTeX layout in `DossierSection` with modular terminal boxes (`bg-surface/30 border border-lilac/30 p-6 sm:p-8 rounded-sm mb-6`), `> 002 · SECTION` headers, and a single readable `max-w-4xl text-justify font-mono` text block.
+  - Updated `SprbArchitectureDiagram` with a terminal pipeline summary (`[ PRESENTATION ] -> [ APPLICATION ] -> [ PERSISTENCE ] -> [ ANALYSIS ]`) and bottom validation prompt (`> SYSTEM_ARCHITECTURE.MAP [137 NODES VALIDATED]`).
+  - Set outer container to `max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-12`, lowered background dot matrix opacity to `0.03`, and added a blinking terminal cursor `_` at the end of the Reflection section (`008`).
+**Full task:** [task-11-case-study-terminal-manual.md](./tasks/task-11-case-study-terminal-manual.md)
+
+## [0.10.5] — 2026-12-03
+### Changed
+- Widened global container across all primary pages (`app/page.tsx`, `app/about/page.tsx`, `app/projects/page.tsx`, `app/services/page.tsx`, `app/projects/[slug]/case-study.tsx`) from `max-w-[1600px]` to `max-w-[1800px]`.
+- Scaled About Hero portrait container (`app/about/components/about-hero.tsx`) from fixed `w-[260px] sm:w-[300px]` to responsive `w-full max-w-[400px] lg:max-w-[500px] aspect-[4/5]` aligned to the right edge (`lg:justify-end`).
+- Increased About Hero 2-column grid gap from `gap-8` to `gap-12 lg:gap-20`.
+- Scaled H1 typography to `text-5xl sm:text-6xl lg:text-7xl 2xl:text-8xl` on Home (`app/page.tsx`) and About (`app/about/components/about-hero.tsx`) for ultra-wide monitors.
+**Full task:** [task-10.5-true-widescreen-about-balance.md](./tasks/task-10.5-true-widescreen-about-balance.md)
+
+## [0.10.0] — 2026-12-03
+### Added
+- Restructured Home Hero (`app/page.tsx`) into a 12-column HUD grid:
+  - Left column (`lg:col-span-7`): Massive H1, role summary, and primary CTA buttons.
+  - Right column (`lg:col-span-5`): New `SYS_DIAGNOSTICS` mini-panel (`bg-surface/30 border border-amethyst/30 p-6 rounded-sm`) containing telemetry metrics (`CPU_LOAD: 12.4%`, `MEMORY: 4.2GB`, `UPTIME: 14d 02h`), `SYS.LOAD [65%]` progress bar, and live `<TerminalLog />`.
+- Restored featured missions preview grid in Panel 004 (`app/page.tsx`) alongside Panel 005 Contact.
+### Changed
+- Widened global container width from `max-w-7xl` to `max-w-[1600px] mx-auto w-full px-4 sm:px-6 lg:px-8` across `app/page.tsx`, `app/about/page.tsx`, `app/projects/page.tsx`, `app/services/page.tsx`, and `app/projects/[slug]/case-study.tsx`.
+- Reduced vertical padding from `py-8 lg:py-12` (and `py-16` on About) to `py-6 lg:py-8` and removed `min-h-screen` / `min-h-[80vh]` wrappers to eliminate excess vertical whitespace.
+**Full task:** [task-10-full-screen-hud-layout.md](./tasks/task-10-full-screen-hud-layout.md)
+
+## [0.9.10] — 2026-11-23
+### Fixed
+- Fixed primary button text contrast across all themes by replacing `text-void` and `text-bone` on `bg-amethyst` with high-contrast `#09080F` dark text (`text-[#09080F] font-bold`) across `app/page.tsx`, `app/services/page.tsx`, and `app/contact/page.tsx`.
+### Removed
+- Removed Kitsune 9-line abstract SVG drawing from the Home hero in `app/page.tsx` (preserving the atmospheric radial glow).
+- Removed generic 3-bar micro-chart next to the year in `ProjectCard` in `app/projects/page.tsx`.
+### Changed
+- Widened Case Study page (`app/projects/[slug]/case-study.tsx`) container from `max-w-5xl` to `max-w-7xl`, ensuring unified screen width across the entire portfolio (`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8`).
+- Expanded LaTeX paper column gap in `DossierSection` from `gap-8` to `gap-16` for enhanced readability on wide screens.
+**Full task:** [task-09.10-cleanup-wide-paper-layout.md](./tasks/task-09.10-cleanup-wide-paper-layout.md)
+
 ## [0.9.9] — 2026-11-23
 ### Added
 - LaTeX academic paper layout on Case Study page (`app/projects/[slug]/case-study.tsx`):

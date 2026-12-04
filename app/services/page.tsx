@@ -41,7 +41,7 @@ export default function Services() {
   const { t, locale } = useTranslation();
 
   return (
-    <div className="relative min-h-screen max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12 space-y-8 overflow-hidden">
+    <div className="relative max-w-[1800px] mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 lg:py-8 space-y-8 overflow-hidden">
       {/* Background Dot Matrix Pattern (32px, tactical radar screen feel) */}
       <div
         aria-hidden="true"
@@ -99,13 +99,13 @@ export default function Services() {
           <span>{t.work.services.length} ACTIVE SPECIFICATIONS</span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {t.work.services.map((svc, idx) => {
             const indexStr = `SVC_00${idx + 1}`;
             return (
               <article
                 key={svc.title}
-                className="bg-surface/80 backdrop-blur-md border border-white/10 shadow-[inset_0_0_20px_rgba(143,124,255,0.05)] hover:border-amethyst/50 hover:shadow-[0_0_30px_rgba(143,124,255,0.15)] transition-colors duration-200 rounded-sm p-6 relative flex flex-col justify-between overflow-hidden"
+                className="bg-surface/80 backdrop-blur-md border border-white/10 shadow-[inset_0_0_20px_rgba(143,124,255,0.05)] hover:border-amethyst/50 hover:shadow-[0_0_30px_rgba(143,124,255,0.15)] transition-colors duration-200 rounded-sm p-6 relative h-full flex flex-col overflow-hidden"
               >
                 <CommitGrid />
                 <div>
@@ -114,18 +114,18 @@ export default function Services() {
                     <span className="text-ash/60 font-mono">◇</span>
                   </div>
 
-                  <h2 className="text-bone font-bold text-lg mt-4 mb-2 relative z-10">
+                  <h2 className="text-lg font-bold text-bone mt-4 mb-2 relative z-10">
                     {svc.title}
                   </h2>
 
                   <hr className="border-white/10 mb-3 relative z-10" />
 
-                  <p className="text-ash text-xs font-mono leading-relaxed relative z-10">
+                  <p className="text-sm sm:text-base text-ash font-mono leading-relaxed relative z-10">
                     {svc.description}
                   </p>
                 </div>
 
-                <div className="pt-4 mt-6 border-t border-white/10 flex items-center justify-between text-[9px] font-mono text-ash/60 uppercase tracking-widest relative z-10">
+                <div className="pt-4 mt-auto border-t border-white/10 flex items-center justify-between text-[9px] font-mono text-ash/60 uppercase tracking-widest relative z-10">
                   <span>DISPONIBILIDADE // ATIVA</span>
                   <span>SPEC: PRODUCTION</span>
                 </div>
@@ -163,7 +163,7 @@ export default function Services() {
           <div className="pt-4">
             <a
               href="mailto:raphaelabm.dev@gmail.com"
-              className="bg-amethyst text-void px-8 py-4 rounded-sm font-bold text-lg hover:bg-amethyst/80 transition-colors inline-block"
+              className="bg-amethyst text-[#09080F] px-8 py-4 rounded-sm font-bold text-lg hover:bg-amethyst/90 transition-colors inline-block"
             >
               {t.work.emailCta}
             </a>

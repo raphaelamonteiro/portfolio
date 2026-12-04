@@ -17,11 +17,23 @@ function CornerBrackets() {
 
 function SprbArchitectureDiagram() {
   return (
-    <div className="w-full break-inside-avoid column-span-all my-8 p-4 sm:p-6 bg-void/60 border border-white/10 rounded-sm">
-      <div className="text-[10px] font-mono text-ash uppercase tracking-widest mb-3 flex items-center justify-between">
+    <div className="w-full max-w-4xl mt-6 p-4 sm:p-6 bg-void/60 border border-lilac/30 rounded-sm font-mono">
+      <div className="text-[10px] text-ash uppercase tracking-widest mb-3 flex items-center justify-between border-b border-lilac/30 pb-2">
         <span>FIG 01 // 4-LAYER REFERENCE ARCHITECTURE</span>
         <span className="text-amethyst">137 TESTS PASS</span>
       </div>
+
+      {/* Terminal Pipeline Summary */}
+      <div className="text-xs text-bone bg-surface/40 border border-white/10 px-3 py-2 rounded-sm mb-4 overflow-x-auto whitespace-nowrap">
+        <span className="text-amethyst">[ PRESENTATION ]</span>{' '}
+        <span className="text-ash">-&gt;</span>{' '}
+        <span className="text-bone">[ APPLICATION ]</span>{' '}
+        <span className="text-ash">-&gt;</span>{' '}
+        <span className="text-bone">[ PERSISTENCE ]</span>{' '}
+        <span className="text-ash">-&gt;</span>{' '}
+        <span className="text-amethyst">[ ANALYSIS ]</span>
+      </div>
+
       <svg
         viewBox="0 0 460 270"
         className="w-full h-auto"
@@ -199,6 +211,9 @@ function SprbArchitectureDiagram() {
           Apache Spark · Analytical Verification
         </text>
       </svg>
+      <p className="text-[10px] font-mono text-ash/60 text-center mt-4">
+        &gt; SYSTEM_ARCHITECTURE.MAP [137 NODES VALIDATED]
+      </p>
     </div>
   );
 }
@@ -208,39 +223,35 @@ function DossierSection({
   title,
   content,
   children,
-  isAbstract,
+  isLast,
 }: {
   index: string;
   title: string;
   content: string;
   children?: React.ReactNode;
-  isAbstract?: boolean;
+  isLast?: boolean;
 }) {
   return (
-    <article
-      className={`relative p-6 sm:p-8 ${
-        isAbstract
-          ? 'bg-void/30 border border-lilac/50'
-          : 'bg-surface/60 border border-white/10'
-      } backdrop-blur-md shadow-[inset_0_0_20px_rgba(143,124,255,0.05)] hover:border-amethyst/50 hover:shadow-[0_0_30px_rgba(143,124,255,0.15)] transition-colors duration-200 rounded-sm space-y-4`}
-    >
-      {/* Top index row */}
-      <div className="flex items-center justify-between text-[10px] tracking-[0.2em] uppercase font-mono pb-3 border-b border-white/10 text-ash">
-        <span>
-          // {index} · {title.toUpperCase()}
+    <article className="relative bg-surface/30 border border-lilac/30 p-6 sm:p-8 rounded-sm mb-6 backdrop-blur-md hover:border-amethyst/50 transition-colors duration-200">
+      {/* Section Header */}
+      <div className="flex justify-between items-center border-b border-lilac/50 pb-3 mb-4">
+        <h2 className="text-amethyst font-bold font-mono text-sm sm:text-base tracking-wider uppercase">
+          &gt; {index} · {title.toUpperCase()}
+        </h2>
+        <span className="text-ash/50 text-[10px] uppercase tracking-widest font-mono">
+          SYS_SECTION
         </span>
-        <span>SYS_SECTION</span>
       </div>
 
-      {/* Large bold heading above the two columns */}
-      <h2 className="text-xl sm:text-2xl font-bold font-mono text-amethyst tracking-tight uppercase">
-        {title}
-      </h2>
-
-      {/* 2-column LaTeX academic paper layout on desktop */}
-      <div className="columns-1 lg:columns-2 gap-8 text-justify text-sm sm:text-base font-mono leading-relaxed text-ash">
-        <p className="whitespace-pre-line mb-4">
+      {/* Readable Terminal Manual Block */}
+      <div className="max-w-4xl text-justify font-mono text-sm sm:text-base leading-relaxed text-ash">
+        <p className="whitespace-pre-line">
           {content}
+          {isLast && (
+            <span className="inline-block text-amethyst font-bold ml-1 animate-[blink_1s_ease-in-out_infinite]">
+              _
+            </span>
+          )}
         </p>
         {children}
       </div>
@@ -254,11 +265,11 @@ export default function CaseStudy({ project }: { project: Project }) {
   if (!cs) return null;
 
   return (
-    <div className="relative min-h-screen max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12 space-y-8 overflow-hidden fade-up">
-      {/* Background Dot Matrix Pattern (32px, tactical radar screen feel) */}
+    <div className="relative max-w-[1400px] mx-auto w-full px-4 sm:px-6 lg:px-8 py-12 space-y-8 overflow-hidden fade-up">
+      {/* Background Dot Matrix Pattern (32px, subtle so modular boxes pop) */}
       <div
         aria-hidden="true"
-        className="fixed inset-0 opacity-[0.05] pointer-events-none"
+        className="fixed inset-0 opacity-[0.03] pointer-events-none"
         style={{
           backgroundImage: 'radial-gradient(var(--color-bone) 1px, transparent 1px)',
           backgroundSize: '32px 32px',
@@ -275,34 +286,41 @@ export default function CaseStudy({ project }: { project: Project }) {
       </Link>
 
       {/* ───────────────────────────────────────────────────────────── */}
-      {/* PANEL 001 — HEADER (Dossier Header)                           */}
+      {/* PANEL 001 — HEADER (Terminal Path & Dossier Header)           */}
       {/* ───────────────────────────────────────────────────────────── */}
-      <section className="relative p-6 sm:p-10 lg:p-12 bg-surface/60 backdrop-blur-md border border-white/10 shadow-[inset_0_0_20px_rgba(143,124,255,0.05)] hover:border-amethyst/50 hover:shadow-[0_0_30px_rgba(143,124,255,0.15)] transition-colors duration-200 rounded-sm overflow-hidden">
+      <section className="relative p-6 sm:p-10 lg:p-12 bg-surface/30 backdrop-blur-md border border-lilac/30 hover:border-amethyst/50 transition-colors duration-200 rounded-sm overflow-hidden font-mono">
         <CornerBrackets />
 
-        {/* Top Header Row */}
-        <div className="flex items-center justify-between text-[10px] tracking-[0.2em] uppercase font-mono pb-4 border-b border-white/10 mb-8">
-          <span className="text-ash">001 // DOSSIER</span>
-          <div className="flex items-center gap-2 text-ash font-mono">
-            <span>[{project.year}]</span>
-            <span>·</span>
-            <span>[{project.category.toUpperCase()}]</span>
-            <span>·</span>
-            <span
-              className={
-                project.status === 'active'
-                  ? 'text-emerald-400'
-                  : project.status === 'wip'
-                  ? 'text-lilac'
-                  : 'text-ash'
-              }
-            >
-              ● {t.projects.status[project.status]}
-            </span>
-          </div>
+        {/* Top Header Row: Terminal File Path */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs tracking-[0.15em] uppercase font-mono pb-4 border-b border-lilac/50 mb-8">
+          <span className="text-amethyst font-bold">
+            C:\PROJECTS\{project.slug.toUpperCase()}&gt;
+          </span>
+          <span className="text-ash/60 text-[10px] tracking-[0.2em]">
+            // SYS_FILE: DOSSIER
+          </span>
         </div>
 
-        <h1 className="font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1.0] tracking-tight text-bone drop-shadow-[0_0_15px_rgba(143,124,255,0.4)] my-6">
+        {/* Metadata Row */}
+        <div className="flex items-center gap-2 text-ash font-mono text-[11px] uppercase tracking-widest mb-4">
+          <span>[{project.year}]</span>
+          <span>·</span>
+          <span>[{project.category.toUpperCase()}]</span>
+          <span>·</span>
+          <span
+            className={
+              project.status === 'active'
+                ? 'text-emerald-400'
+                : project.status === 'wip'
+                ? 'text-lilac'
+                : 'text-ash'
+            }
+          >
+            ● {t.projects.status[project.status]}
+          </span>
+        </div>
+
+        <h1 className="font-mono font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1.0] tracking-tight text-bone drop-shadow-[0_0_15px_rgba(143,124,255,0.4)] my-6">
           {project.title}
         </h1>
 
@@ -369,7 +387,6 @@ export default function CaseStudy({ project }: { project: Project }) {
           index="002"
           title={locale === 'pt' ? 'Resumo' : 'Abstract'}
           content={cs.abstract[locale]}
-          isAbstract
         />
 
         <DossierSection
@@ -408,6 +425,7 @@ export default function CaseStudy({ project }: { project: Project }) {
           index="008"
           title={locale === 'pt' ? 'Reflexão' : 'Reflection'}
           content={cs.reflection[locale]}
+          isLast
         />
       </div>
 

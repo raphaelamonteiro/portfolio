@@ -34,14 +34,14 @@ export default function AboutHero() {
         </div>
 
         {/* 2-Column Desktop Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center relative z-10">
           {/* Left Column (lg:col-span-7) */}
           <div className="lg:col-span-7 space-y-6">
             <div className="inline-block px-3 py-1 text-xs rounded-sm bg-void/60 border border-white/10 text-amethyst font-mono">
               $ whoami
             </div>
 
-            <h1 className="font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1.0] tracking-tight text-bone drop-shadow-[0_0_15px_rgba(143,124,255,0.4)]">
+            <h1 className="font-bold text-5xl sm:text-6xl lg:text-7xl 2xl:text-8xl leading-[1.0] tracking-tight text-bone drop-shadow-[0_0_15px_rgba(143,124,255,0.4)]">
               {(() => {
                 const words = a.title.split(' ');
                 const last = words.pop();
@@ -67,7 +67,7 @@ export default function AboutHero() {
 
           {/* Right Column (lg:col-span-5): Portrait Panel */}
           <div className="lg:col-span-5 flex justify-center lg:justify-end">
-            <div className="relative">
+            <div className="relative w-full max-w-[400px] lg:max-w-[500px]">
               {/* Radial glow behind portrait */}
               <div
                 aria-hidden="true"
@@ -76,13 +76,13 @@ export default function AboutHero() {
 
               <div className="relative p-3 bg-surface/80 backdrop-blur-md border border-white/10 rounded-sm shadow-xl">
                 <CornerBrackets />
-                <div className="relative w-[260px] sm:w-[300px] aspect-[4/5] rounded-sm overflow-hidden bg-void">
+                <div className="relative w-full aspect-[4/5] rounded-sm overflow-hidden bg-void">
                   <Image
                     src="/assets/raphaela.png"
                     alt="Raphaela Monteiro"
                     fill
                     priority
-                    sizes="(max-width: 640px) 260px, 300px"
+                    sizes="(max-width: 1024px) 400px, 500px"
                     className="object-cover grayscale hover:grayscale-0 transition-all duration-500 cursor-crosshair"
                   />
                 </div>

@@ -20,7 +20,7 @@ export default function About() {
   const a = t.about;
 
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16 fade-up">
+    <section className="max-w-[1800px] mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 lg:py-8 space-y-8 fade-up">
       {/* PANEL 001 — ABOUT HERO */}
       <AboutHero />
 

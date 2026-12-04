@@ -20,7 +20,7 @@ export default function Contact() {
         <div className="pt-4">
           <a
             href="mailto:raphaelabm.dev@gmail.com"
-            className="bg-amethyst text-void px-8 py-3.5 rounded-sm font-bold text-base hover:bg-amethyst/80 transition-colors inline-block"
+            className="bg-amethyst text-[#09080F] px-8 py-3.5 rounded-sm font-bold text-base hover:bg-amethyst/90 transition-colors inline-block"
           >
             raphaelabm.dev@gmail.com ↗
           </a>
