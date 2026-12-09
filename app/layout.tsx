@@ -53,7 +53,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
-      <body className="font-mono relative min-h-screen">
+      <body className="font-mono antialiased min-h-screen flex flex-col bg-void text-bone relative">
         {/* Background "Aurora" (Cyber-Dashboard Ambient Glow) */}
         <div
           aria-hidden="true"
@@ -68,7 +68,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ThemeProvider>
           <TranslationProvider>
             <Header />
-            <main>{children}</main>
+            <main className="flex-grow">
+              {children}
+            </main>
             <Footer />
           </TranslationProvider>
         </ThemeProvider>

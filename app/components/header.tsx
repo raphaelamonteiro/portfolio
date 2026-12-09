@@ -18,15 +18,15 @@ export default function Header() {
     const linkStyle = "text-sm text-ash hover:text-bone transition-colors duration-200";
 
     return (
-        <header className="sticky top-0 z-50 bg-void/80 backdrop-blur-md">
-            <div className="w-full max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex items-center justify-between">
+        <header className="sticky top-0 z-50 bg-void/80 backdrop-blur-md border-b border-lilac/10">
+            <div className="w-full max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-8 py-6 flex items-center justify-between">
 
                 <Link href="/" className="text-base font-bold text-bone hover:text-amethyst transition-colors">
                     Raphaela Monteiro
                 </Link>
 
                 <button
-                    className="md:hidden flex flex-col gap-[5px] p-2 z-[101] bg-transparent border-0 cursor-pointer"
+                    className="flex md:hidden flex-col gap-[5px] p-2 z-[101] bg-transparent border-0 cursor-pointer"
                     onClick={() => setIsMenuOpen(!isMenuOpen)}
                     aria-label="Menu"
                 >
@@ -37,11 +37,11 @@ export default function Header() {
 
                 <nav className={`
           fixed top-0 right-0 h-screen w-[70%] max-w-[280px]
-          flex flex-col items-start gap-6 pt-20 px-6
+          flex-col items-start gap-6 pt-20 px-6
           bg-surface transition-transform duration-300
-          ${isMenuOpen ? 'translate-x-0' : 'translate-x-full'}
+          ${isMenuOpen ? 'flex translate-x-0' : 'hidden translate-x-full'}
 
-          md:static md:h-auto md:w-auto md:max-w-none md:translate-x-0
+          md:flex md:static md:h-auto md:w-auto md:max-w-none md:translate-x-0
           md:flex-row md:items-center md:gap-8 md:pt-0 md:px-0 md:bg-transparent
         `}>
                     <Link href="/" className={linkStyle} onClick={() => setIsMenuOpen(false)}>{t.nav.home}</Link>

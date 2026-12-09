@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.12.0] — 2026-12-08
+### Fixed
+- Fixed global layout flex structure in `app/layout.tsx`: applied `font-mono antialiased min-h-screen flex flex-col bg-void text-bone` to `<body>` and `flex-grow` to `<main>`.
+- Fixed responsive navigation in `app/components/header.tsx`: ensured `<nav>` uses `hidden md:flex` when closed on mobile and `md:flex` on desktop, hamburger `<button>` uses `flex md:hidden`, and container uses `max-w-[1800px]` instead of invalid `max-w-8xl`.
+- Fixed footer sizing and spacing in `app/components/footer.tsx`: updated wrapper to `border-t border-lilac/20 py-8 mt-auto`, widened container to `max-w-[1800px]`, and standardized right-side link spacing (`gap-6 text-sm`).
+- Ensured `w-full` on `AboutHero` (`app/about/components/about-hero.tsx`) for full-width visibility inside flex `<main>`.
+**Full task:** [task-12-layout-header-footer-fix.md](./tasks/task-12-layout-header-footer-fix.md)
+
 ## [0.11.5] — 2026-12-03
 ### Changed
 - Updated Services grid (`app/services/page.tsx`) from `grid-cols-1 md:grid-cols-2` to `grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6` for a balanced 3x2 layout on large screens.

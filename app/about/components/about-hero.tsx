@@ -19,7 +19,7 @@ export default function AboutHero() {
   const a = t.about;
 
   return (
-    <section className="space-y-8">
+    <section className="w-full space-y-8">
       {/* PANEL 001 — ABOUT HERO */}
       <div className="relative p-6 sm:p-10 lg:p-12 bg-surface/60 backdrop-blur-md border border-white/10 shadow-[inset_0_0_20px_rgba(143,124,255,0.05)] hover:border-amethyst/50 hover:shadow-[0_0_30px_rgba(143,124,255,0.15)] transition-colors duration-200 rounded-sm overflow-hidden">
         <CornerBrackets />

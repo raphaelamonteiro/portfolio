@@ -155,29 +155,6 @@ export default function About() {
             </div>
           </div>
         </div>
-
-        {/* PANEL 006 — HOBBIES (col-span-12) */}
-        <div className="relative col-span-12 p-6 sm:p-8 bg-surface/60 backdrop-blur-md border border-white/10 shadow-[inset_0_0_20px_rgba(143,124,255,0.05)] hover:border-amethyst/50 hover:shadow-[0_0_30px_rgba(143,124,255,0.15)] transition-colors duration-200 rounded-sm">
-          <div className="flex items-center justify-between text-[10px] tracking-[0.2em] uppercase font-mono pb-4 border-b border-white/10 mb-6">
-            <span className="text-amethyst">006 // BEYOND CODE</span>
-            <span className="text-ash font-mono">$ ls hobbies/</span>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            {a.hobbies.map((h) => (
-              <div
-                key={h.name}
-                className="aspect-square p-4 bg-surface/80 backdrop-blur-md border border-white/10 rounded-sm flex flex-col justify-between hover:border-amethyst/50 transition-colors duration-200 group"
-              >
-                <span className="text-[10px] text-ash font-mono uppercase tracking-widest">// hobby</span>
-                <div className="text-xs font-mono text-ash/30 border border-dashed border-white/20 rounded-sm w-12 h-12 flex items-center justify-center mx-auto my-auto group-hover:text-ash/60 transition-colors">
-                  [img]
-                </div>
-                <p className="text-xs sm:text-sm text-bone font-mono leading-tight">{h.name}</p>
-              </div>
-            ))}
-          </div>
-        </div>
       </div>
     </section>
   );
